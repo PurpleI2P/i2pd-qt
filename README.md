@@ -10,11 +10,13 @@
 
 <a href='https://flathub.org/apps/details/website.i2pd.i2pd'><img width='240' alt='Download on Flathub' src='https://flathub.org/assets/badges/flathub-badge-en.png'/></a>
 
+Or: download and run AppImage from <a href=https://github.com/PurpleI2P/i2pd-qt/releases/latest>the latest release</a>
+
 ## Team
 
 * Lead dev: Hypnosis
-* Releases, merging into PurpleI2P: R4SAS
-* Sometimes, merging into PurpleI2P: orignal
+* Flatpak Releases: R4SAS
+* Formerly, merging into PurpleI2P: orignal
   
 ## Building
 
