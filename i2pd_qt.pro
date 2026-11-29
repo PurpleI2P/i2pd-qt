@@ -28,17 +28,20 @@ CONFIG(debug, debug|release) {
     DEFINES += DEBUG_WITH_DEFAULT_LOGGING
 
     DEFINES += I2PD_QT_DEBUG
-    I2PDMAKE += DEBUG=yes TORRENTS=no
+    I2PDMAKE += DEBUG=yes
 }
 CONFIG(release, debug|release) {
     message(Release build)
     DEFINES += I2PD_QT_RELEASE
-    I2PDMAKE += DEBUG=no TORRENTS=no
+    I2PDMAKE += DEBUG=no
 }
 
 macx {
     I2PDMAKE += HOMEBREW=1 SDKROOT=$$system(xcrun --show-sdk-path)
 }
+
+DEFINES += NO_TORRENTS
+I2PDMAKE += TORRENTS=no
 
 SOURCES += \
     src/DaemonQT.cpp \
@@ -208,4 +211,3 @@ windows {
 	QT += xml
 	#INSTALLS += sources
 }
-
