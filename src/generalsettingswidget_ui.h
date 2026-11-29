@@ -75,7 +75,6 @@ public:
     QCheckBox *ipv6CheckBox;
     QCheckBox *notransitCheckBox;
     QCheckBox *floodfillCheckBox;
-    QCheckBox *ssuCheckBox;
     QCheckBox *ssu2enabledCheckBox;
     QCheckBox *ssu2publishedCheckBox;
     QHBoxLayout *ssu2horizontalLayout;
@@ -237,7 +236,7 @@ public:
     QWidget *horizontalLayoutWidget_35;
     QHBoxLayout *horizontalLayout_41;
     QLabel *label_43;
-    QComboBox *comboBox_httpPorxySignatureType;
+    QComboBox *comboBox_httpProxySignatureType;
     QPushButton *httpProxySignTypeComboEditPushButton;
     QSpacerItem *horizontalSpacer_29;
     QCheckBox *httpProxyAddressHelperCheckBox;
@@ -354,6 +353,7 @@ public:
     QLabel *i2cp_label_24;
     QLineEdit *i2cpAddressLineEdit;
     QSpacerItem *i2cp_horizontalSpacer_19;
+    QWidget *i2cp_horizontalLayoutWidget_9;
     QHBoxLayout *i2cp_horizontalLayout_26;
     QLabel *i2cp_label_25;
     QLineEdit *i2cpPortLineEdit;
@@ -764,11 +764,6 @@ public:
         floodfillCheckBox->setObjectName(QString::fromUtf8("floodfillCheckBox"));
 
         verticalLayout_11->addWidget(floodfillCheckBox);
-
-        ssuCheckBox = new QCheckBox();
-        ssuCheckBox->setObjectName(QString::fromUtf8("ssuCheckBox"));
-
-        verticalLayout_11->addWidget(ssuCheckBox);
 
         ssu2enabledCheckBox = new QCheckBox();
         ssu2enabledCheckBox->setObjectName(QString::fromUtf8("ssu2enabledCheckBox"));
@@ -1448,10 +1443,10 @@ public:
 
         horizontalLayout_41->addWidget(label_43);
 
-        comboBox_httpPorxySignatureType = new QComboBox(horizontalLayoutWidget_35);
-        comboBox_httpPorxySignatureType->setObjectName(QString::fromUtf8("comboBox_httpPorxySignatureType"));
+        comboBox_httpProxySignatureType = new QComboBox(horizontalLayoutWidget_35);
+        comboBox_httpProxySignatureType->setObjectName(QString::fromUtf8("comboBox_httpProxySignatureType"));
 
-        horizontalLayout_41->addWidget(comboBox_httpPorxySignatureType);
+        horizontalLayout_41->addWidget(comboBox_httpProxySignatureType);
 
         httpProxySignTypeComboEditPushButton = new QPushButton(horizontalLayoutWidget_35);
         httpProxySignTypeComboEditPushButton->setObjectName(QString::fromUtf8("httpProxySignTypeComboEditPushButton"));
@@ -1976,8 +1971,12 @@ public:
         i2cpEnabledCheckBox = new QCheckBox(i2cpGroupBox);
         i2cpEnabledCheckBox->setObjectName(QString::fromUtf8("i2cpEnabledCheckBox"));
         layi2cp->addWidget(i2cpEnabledCheckBox);
-        i2cp_horizontalLayout_25 = new QHBoxLayout();
+
+        i2cp_horizontalLayoutWidget_8 = new QWidget(i2cpGroupBox);
+        i2cp_horizontalLayoutWidget_8->setObjectName(QString::fromUtf8("i2cp_horizontalLayoutWidget_8"));
+        i2cp_horizontalLayout_25 = new QHBoxLayout(i2cp_horizontalLayoutWidget_8);
         i2cp_horizontalLayout_25->setObjectName(QString::fromUtf8("i2cp_horizontalLayout_25"));
+
         i2cp_label_24 = new QLabel(i2cp_horizontalLayoutWidget_8);
         i2cp_label_24->setObjectName(QString::fromUtf8("i2cp_label_24"));
 
@@ -1985,6 +1984,7 @@ public:
 
         i2cpAddressLineEdit = new QLineEdit(i2cp_horizontalLayoutWidget_8);
         i2cpAddressLineEdit->setObjectName(QString::fromUtf8("i2cpAddressLineEdit"));
+        layi2cp->addWidget(i2cp_horizontalLayoutWidget_8);
 
         i2cp_horizontalLayout_25->addWidget(i2cpAddressLineEdit);
 
@@ -1993,7 +1993,9 @@ public:
         i2cp_horizontalLayout_25->addItem(i2cp_horizontalSpacer_19);
         layi2cp->addLayout(i2cp_horizontalLayout_25);
 
-        i2cp_horizontalLayout_26 = new QHBoxLayout();
+        i2cp_horizontalLayoutWidget_9 = new QWidget(i2cpGroupBox);
+        i2cp_horizontalLayoutWidget_9->setObjectName(QString::fromUtf8("i2cp_horizontalLayoutWidget_8"));
+        i2cp_horizontalLayout_26 = new QHBoxLayout(i2cp_horizontalLayoutWidget_9);
         i2cp_horizontalLayout_26->setObjectName(QString::fromUtf8("i2cp_horizontalLayout_26"));
 
         i2cp_label_25 = new QLabel();
@@ -2011,6 +2013,7 @@ public:
 
         i2cp_horizontalLayout_26->addItem(i2cp_horizontalSpacer_20);
         layi2cp->addLayout(i2cp_horizontalLayout_26);
+        layi2cp->addWidget(i2cp_horizontalLayoutWidget_9);
 
         i2cpSingleThreadCheckBox = new QCheckBox();
         i2cpSingleThreadCheckBox->setObjectName(QString::fromUtf8("i2cpSingleThreadCheckBox"));
@@ -2531,7 +2534,6 @@ public:
         ipv6CheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Enable communication through ipv6", nullptr));
         notransitCheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Router will not accept transit tunnels at startup", nullptr));
         floodfillCheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Router will be floodfill", nullptr));
-        ssuCheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Enable SSU transport protocol (use UDP)", nullptr));
         ssu2enabledCheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Enable SSU2", nullptr));
         ssu2publishedCheckBox->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Publish SSU2", nullptr));
         ssu2portLabel->setText(QCoreApplication::translate("GeneralSettingsContentsForm", "Port to listen for incoming SSU2 packets (0 means auto-assign):", nullptr));
