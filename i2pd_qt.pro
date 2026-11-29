@@ -13,8 +13,8 @@ icons.files = contrib/icons/*
 linux:icons.path = /usr/share/icons/hicolor/
 
 TEMPLATE = app
-QMAKE_CXXFLAGS *= -Wno-unused-parameter -Wno-maybe-uninitialized -Wno-deprecated-copy
-CONFIG += strict_c++ c++17
+QMAKE_CXXFLAGS *= -Wno-unused-parameter -Wno-maybe-uninitialized -Wno-deprecated-copy -std=c++20
+CONFIG += strict_c++ c++20
 
 # suppress OpenSSL deprecation warnings
 DEFINES += OPENSSL_SUPPRESS_DEPRECATED
@@ -35,6 +35,9 @@ CONFIG(release, debug|release) {
     DEFINES += I2PD_QT_RELEASE
     I2PDMAKE += DEBUG=no
 }
+
+DEFINES += NO_TORRENTS
+I2PDMAKE += TORRENTS=no
 
 SOURCES += \
     src/DaemonQT.cpp \
@@ -198,4 +201,3 @@ windows {
 	QT += xml
 	#INSTALLS += sources
 }
-
