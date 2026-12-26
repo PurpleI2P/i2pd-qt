@@ -40,6 +40,7 @@ CONFIG(release, debug|release) {
 
 macx {
     I2PDMAKE += HOMEBREW=1 SDKROOT=$$system(xcrun --show-sdk-path)
+    ICON = src/resources/icons/i2pd.icns
 }
 
 DEFINES += NO_TORRENTS
