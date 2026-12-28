@@ -1,0 +1,7 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+  - package-ecosystem: "npm"   # or pip, maven, github-actions, docker, etc.
+    directory: "/"             # where your manifest lives
+    schedule:
+      interval: "weekly"
