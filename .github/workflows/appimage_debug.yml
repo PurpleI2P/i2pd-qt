@@ -185,9 +185,9 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      #- name: Publish AppImage to GitHub Release (tags only)
-      #  if: startsWith(github.ref, 'refs/tags/')
-      #  uses: softprops/action-gh-release@v2
-      #  with:
-      #    files: i2pd-qt-x86_64.AppImage
-      #    fail_on_unmatched_files: true
+      - name: Publish AppImage to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: i2pd-qt-DEBUG-x86_64.AppImage
+          fail_on_unmatched_files: true
